@@ -7,12 +7,12 @@ import { SkillsSection } from "@/components/sections/skills-section"
 import { CertificatesSection } from "@/components/sections/certificates-section"
 import { ContactSection } from "@/components/sections/contact-section"
 import { Footer } from "@/components/sections/footer"
-import { TopNavigation } from "@/components/top-navigation"
+import { Navigation } from "@/components/navigation"
 
 export default function Home() {
   return (
     <div className="min-h-screen">
-      <TopNavigation />
+      <Navigation />
       <main className="pt-20 min-h-screen">
         <HeroSection />
         <AboutSection />

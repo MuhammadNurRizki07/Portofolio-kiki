@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
+import Image from "next/image"
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -20,12 +21,8 @@ export function Navigation() {
 
   const navItems = [
     { href: "#home", label: "Beranda" },
-    { href: "#about", label: "Tentang" },
-    { href: "#education", label: "Pendidikan" },
     { href: "#projects", label: "Proyek" },
-    { href: "#skills", label: "Kemampuan" },
     { href: "#certificates", label: "Sertifikat" },
-    { href: "#contact", label: "Kontak" },
   ]
 
   return (
@@ -36,7 +33,20 @@ export function Navigation() {
     >
       <div className="container mx-auto px-4 pt-[env(safe-area-inset-top)]">
         <div className="flex items-center justify-between h-14 sm:h-16">
-          <div className="font-bold text-lg sm:text-xl text-primary">MNR</div>
+          <div className="flex items-center space-x-3">
+            <div className="relative w-10 h-10">
+              <Image
+                src="/Riski.jpeg"
+                alt="Muhammad Nur Rizki"
+                fill
+                className="rounded-full object-cover border-2 border-primary/20"
+              />
+            </div>
+            <div className="block">
+              <h1 className="text-sm font-semibold text-foreground">Muhammad Nur Rizki</h1>
+              <p className="text-xs text-muted-foreground">Mahasiswa S1 Teknik Informatika</p>
+            </div>
+          </div>
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
@@ -54,7 +64,7 @@ export function Navigation() {
 
           {/* Tablet Navigation */}
           <div className="hidden md:flex lg:hidden items-center space-x-4">
-            {navItems.slice(0, 4).map((item) => (
+            {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -70,7 +80,7 @@ export function Navigation() {
           </div>
 
           {/* Mobile Navigation */}
-          <div className="md:hidden flex items-center space-x-1">
+          <div className="md:hidden flex items-center space-x-2">
             <ThemeToggle />
             <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
               {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}

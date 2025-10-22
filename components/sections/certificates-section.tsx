@@ -11,6 +11,12 @@ export function CertificatesSection() {
 
   const certificates = [
     {
+      title: "Sertifikat Belajar AI",
+      issuer: "Sertifikat dcoding",
+      year: "2025",
+      image: "/Sertifikat IDCAMP.pdf",
+    },
+    {
       title: "Sertifikat RevoU Coding Camp Software Engineering",
       issuer: "Sertifikat RevoU Coding Camp",
       year: "2025",
@@ -114,11 +120,19 @@ export function CertificatesSection() {
                         <CardContent className="p-6">
                           <div className="grid md:grid-cols-2 gap-6 items-center">
                             <div className="aspect-[4/3] overflow-hidden rounded-lg">
-                              <img
-                                src={cert.image || "/placeholder.svg"}
-                                alt={cert.title}
-                                className="w-full h-full object-cover"
-                              />
+                              {cert.image?.toLowerCase().endsWith('.pdf') ? (
+                                <iframe
+                                  src={cert.image}
+                                  className="w-full h-full border-0"
+                                  title={cert.title}
+                                />
+                              ) : (
+                                <img
+                                  src={cert.image || "/placeholder.svg"}
+                                  alt={cert.title}
+                                  className="w-full h-full object-cover"
+                                />
+                              )}
                             </div>
                             <div className="space-y-4">
                               <div className="flex items-center gap-3">
